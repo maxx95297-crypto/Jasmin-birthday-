@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Jasmine ❤️</title>
+<style>
+body{
+  margin:0;
+  background:radial-gradient(circle at top,#0b1d3a,#000);
+  color:white;
+  font-family:Segoe UI,sans-serif;
+  overflow:hidden;
+  text-align:center;
+}
+.moon{
+  position:absolute;
+  top:40px;
+  right:60px;
+  width:120px;
+  height:120px;
+  background:#f5f3ce;
+  border-radius:50%;
+  box-shadow:0 0 30px rgba(255,255,200,.8);
+  animation:glow 3s infinite alternate;
+}
+@keyframes glow{
+  from{box-shadow:0 0 20px rgba(255,255,200,.6)}
+  to{box-shadow:0 0 40px rgba(255,255,220,1)}
+}
+.heart,.petal{
+  position:absolute;
+  top:-10px;
+  animation:fall linear infinite;
+}
+.heart{color:#ff4d6d;font-size:20px}
+.petal{color:#ff6f91;font-size:18px}
+@keyframes fall{
+  to{transform:translateY(110vh) rotate(360deg)}
+}
+.card{
+  position:relative;
+  z-index:2;
+  margin:120px auto;
+  width:80%;
+  max-width:700px;
+  background:rgba(255,255,255,.08);
+  border-radius:20px;
+  padding:30px;
+  box-shadow:0 0 20px rgba(255,255,255,.2);
+}
+</style>
+</head>
+<body>
+
+<div class="moon"></div>
+
+<div class="card">
+<h1>🎈 Happy Birthday, Jasmine 🎈</h1>
+<h2>❤️ And Happy New Year ❤️</h2>
+<p>
+You are my favourite person forever.<br>
+I can't lose you.<br>
+I hope you will be with me.<br>
+I hope we meet in the future and travel together —<br>
+it will be lots of fun.<br>
+If we meet, it will be magical.
+</p>
+<p>🌙 Under the moonlight, this message is only for you 🌙</p>
+</div>
+
+<script>
+function create(symbol,className,count,range){
+  for(let i=0;i<count;i++){
+    let e=document.createElement("div");
+    e.className=className;
+    e.textContent=symbol;
+    e.style.left=Math.random()*100+"vw";
+    e.style.animationDuration=(Math.random()*range+5)+"s";
+    e.style.fontSize=(Math.random()*15+15)+"px";
+    document.body.appendChild(e);
+  }
+}
+create("❤️","heart",40,10);
+create("🌹","petal",25,12);
+</script>
+
+</body>
+</html>
